@@ -9,6 +9,9 @@ upload:
 ide:
 	pio run -t compiledb
 
+list:
+	pio device list
+
 monitor:
 	pio device monitor -p /dev/ttyACM0 -b 115200
 

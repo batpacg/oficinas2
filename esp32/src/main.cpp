@@ -6,30 +6,57 @@
 
 // -- Load Cell ----------------------------------------------------------------
 
-#define PIN_LOAD_CLK 4
-#define PIN_LOAD_DATA 5
+#define PIN_LOAD_CLK 15
+#define PIN_LOAD_DATA 16
 
 HX711 load_cell;
 
 // -- Step Motor ---------------------------------------------------------------
 
-#define PIN_STEP_STEP 6
-#define PIN_STEP_DIR 7
+#define STEP_US_DELAY 2000 * 3
 
-// Para passo completo, no Nema 17, 200 passos configura revolução completa.
-const int STEPS360 = 200;
-const int STEPS90 = STEPS360 / 4;
+#define PIN_NEMA_PRATO_DIR 4
+#define PIN_NEMA_PRATO_STEP 5
+#define PIN_NEMA_PRATO_EN 15
 
-void steps_rotate_angle(int steps, bool forward) {
-  digitalWrite(PIN_STEP_STEP, LOW);
-  digitalWrite(PIN_STEP_DIR, forward ? HIGH : LOW);
+#define PIN_NEMA_SELETOR_DIR 6
+#define PIN_NEMA_SELETOR_STEP 7
+#define PIN_NEMA_SELETOR_EN 16
+
+// No Nema 17, 200 passos configura revolução completa.
+#define STEPS360 200
+#define STEPS180 STEPS360 / 2
+#define STEPS90 STEPS180 / 2
+#define STEPS60 STEPS180 / 3
+#define STEPS30 STEPS180 / 6
+#define STEPS15 STEPS180 / 12
+
+void seletorStepRot(int steps, bool forward) {
+  digitalWrite(PIN_NEMA_SELETOR_EN, LOW);
+  digitalWrite(PIN_NEMA_SELETOR_DIR, forward ? HIGH : LOW);
+  digitalWrite(PIN_NEMA_SELETOR_STEP, LOW);
   delayMicroseconds(5);
   for (int i = 0; i < steps; i++) {
-    digitalWrite(PIN_STEP_STEP, HIGH);
-    delayMicroseconds(2000);
-    digitalWrite(PIN_STEP_STEP, LOW);
-    delayMicroseconds(2000);
+    digitalWrite(PIN_NEMA_SELETOR_STEP, HIGH);
+    delayMicroseconds(STEP_US_DELAY);
+    digitalWrite(PIN_NEMA_SELETOR_STEP, LOW);
+    delayMicroseconds(STEP_US_DELAY);
   }
+  digitalWrite(PIN_NEMA_SELETOR_EN, HIGH);
+}
+
+void pratoStepRot(int steps, bool forward) {
+  // digitalWrite(PIN_NEMA_PRATO_EN, LOW);
+  digitalWrite(PIN_NEMA_PRATO_DIR, forward ? HIGH : LOW);
+  digitalWrite(PIN_NEMA_PRATO_STEP, LOW);
+  delayMicroseconds(5);
+  for (int i = 0; i < steps; i++) {
+    digitalWrite(PIN_NEMA_PRATO_STEP, HIGH);
+    delayMicroseconds(STEP_US_DELAY);
+    digitalWrite(PIN_NEMA_PRATO_STEP, LOW);
+    delayMicroseconds(STEP_US_DELAY);
+  }
+  // digitalWrite(PIN_NEMA_PRATO_EN, HIGH);
 }
 
 // =============================================================================
@@ -39,7 +66,7 @@ void steps_rotate_angle(int steps, bool forward) {
 void setup() {
   Serial.begin(115200);
 
-  // -- Load Cell Test ---------------------------------------------------------
+  // -- Células de Carga ---------------------------------------------
   // Serial.println("HX711 Demo");
   // Serial.println("Initializing the load_cell");
   // // Initialize library with data output pin, clock input pin and gain
@@ -89,15 +116,23 @@ void setup() {
   //     1); // print the average of 5 readings from the ADC minus tare weight,
   //         // divided by the load_cell parameter set with set_scale
   // Serial.println("Readings:");
-  // ---------------------------------------------------------------------------
 
-  pinMode(PIN_STEP_STEP, OUTPUT);
-  pinMode(PIN_STEP_DIR, OUTPUT);
-  digitalWrite(PIN_STEP_STEP, LOW);
-  digitalWrite(PIN_STEP_DIR, LOW);
+  // -- Motores ------------------------------------------------------
+  pinMode(PIN_NEMA_SELETOR_DIR, OUTPUT);
+  pinMode(PIN_NEMA_SELETOR_STEP, OUTPUT);
+  pinMode(PIN_NEMA_SELETOR_EN, OUTPUT);
+  // Desliga o motor por padrão.
+  digitalWrite(PIN_NEMA_SELETOR_EN, HIGH);
+
+  pinMode(PIN_NEMA_PRATO_DIR, OUTPUT);
+  pinMode(PIN_NEMA_PRATO_STEP, OUTPUT);
+  pinMode(PIN_NEMA_PRATO_EN, OUTPUT);
+  // Liga o motor por padrão.
+  digitalWrite(PIN_NEMA_PRATO_EN, LOW);
 }
 
 void loop() {
+  // -- Teste da Célula de Carga -------------------------------------
   // -- Load Cell Test ---------------------------------------------------------
   // https://github.com/bogde/HX711/blob/master/examples/HX711_basic_example/HX711_basic_example.ino
   // Serial.print("one reading:\t");
@@ -106,14 +141,26 @@ void loop() {
   // Serial.println(load_cell.get_units(3), 1);
   //
   // delay(500);
-  // ---------------------------------------------------------------------------
 
-  // -- Step Motor Test --------------------------------------------------------
-  Serial.println("Girando 360 graus em um sentido.");
-  steps_rotate_angle(STEPS360, true);
+  // -- Teste dos Motores --------------------------------------------
+  Serial.print("Seletor: ");
+  Serial.println("Girando X graus em um sentido.");
+  seletorStepRot(STEPS60, true);
   delay(1000);
+  Serial.print("Seletor: ");
   Serial.println("Retornando para a posição inicial.");
-  steps_rotate_angle(STEPS360, false);
+  seletorStepRot(STEPS60, false);
   delay(1000);
-  // ---------------------------------------------------------------------------
+
+  Serial.print("Prato: ");
+  Serial.println("Girando X graus em um sentido.");
+  pratoStepRot(STEPS60, true);
+  delay(1000);
+  Serial.print("Prato: ");
+  Serial.println("Retornando para a posição inicial.");
+  pratoStepRot(STEPS60, false);
+  delay(1000);
+
+  Serial.println("-----------------------------------------");
+  Serial.println("");
 }
