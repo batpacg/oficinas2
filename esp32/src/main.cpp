@@ -6,8 +6,8 @@
 
 // -- Load Cell ----------------------------------------------------------------
 
-#define PIN_LOAD_CLK 15
-#define PIN_LOAD_DATA 16
+// #define PIN_LOAD_CLK 15
+// #define PIN_LOAD_DATA 16
 
 HX711 load_cell;
 
@@ -15,13 +15,13 @@ HX711 load_cell;
 
 #define STEP_US_DELAY 2000 * 3
 
-#define PIN_NEMA_PRATO_DIR 4
-#define PIN_NEMA_PRATO_STEP 5
-#define PIN_NEMA_PRATO_EN 15
+#define PIN_NEMA_PRATO_DIR 7
+#define PIN_NEMA_PRATO_STEP 15
+#define PIN_NEMA_PRATO_EN 16
 
-#define PIN_NEMA_SELETOR_DIR 6
-#define PIN_NEMA_SELETOR_STEP 7
-#define PIN_NEMA_SELETOR_EN 16
+#define PIN_NEMA_SELETOR_DIR 4
+#define PIN_NEMA_SELETOR_STEP 5
+#define PIN_NEMA_SELETOR_EN 6
 
 // No Nema 17, 200 passos configura revolução completa.
 #define STEPS360 200
