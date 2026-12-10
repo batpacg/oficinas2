@@ -72,3 +72,13 @@ rastreamento, encontrar pontos-chave ou encontrar sua borda com precisão.
 
 Poucos quadros por segundo, para garantir que o Raspberry de 1GB de ram
 aguentará a carga.
+
+## Lembrar
+
+Proposta de algoritmo:
+- Se detecta um item, começa a tentar classficar.
+- Se, antes de terminar a classificação, ele desaparecer, julgar como retirado
+  e cancelar.
+
+Dúvida: colocar algoritmos que agem sobre as classificações no rasp ou no
+esp32?
