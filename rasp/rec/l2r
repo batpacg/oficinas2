@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+local_file="$1"
+remote_address="${remote_address:-192.168.0.55}"
+remote_file="$2"
+
+[ -z "$local_file" ] && exit 1
+[ -z "$remote_file" ] && exit 1
+
+rsync -av "$local_file" ecosorter@"$remote_address":/"$remote_file"

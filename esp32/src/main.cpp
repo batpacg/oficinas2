@@ -1,5 +1,15 @@
+#include "HWCDC.h"
 #include <Arduino.h>
 #include <HX711.h>
+
+// = Rasp ======================================================================
+
+enum CATCODE {
+  INCERTO = 0,
+  RECICLAVEL = 1,
+  ORGANICO = 2,
+  ELETRONICO = 3,
+};
 
 // = Pinout ====================================================================
 // PINOS SEGUROS: 4-18, 21, 38-42
@@ -8,12 +18,11 @@
 
 // #define PIN_LOAD_CLK 15
 // #define PIN_LOAD_DATA 16
-
-HX711 load_cell;
+// HX711 load_cell;
 
 // -- Step Motor ---------------------------------------------------------------
 
-#define STEP_US_DELAY 2000 * 3
+#define STEP_US_DELAY 2000 * 5
 
 #define PIN_NEMA_PRATO_DIR 7
 #define PIN_NEMA_PRATO_STEP 15
@@ -133,34 +142,53 @@ void setup() {
 
 void loop() {
   // -- Teste da Célula de Carga -------------------------------------
-  // -- Load Cell Test ---------------------------------------------------------
   // https://github.com/bogde/HX711/blob/master/examples/HX711_basic_example/HX711_basic_example.ino
   // Serial.print("one reading:\t");
   // Serial.print(load_cell.get_units(), 1);
   // Serial.print("\t| average(3):\t");
   // Serial.println(load_cell.get_units(3), 1);
-  //
   // delay(500);
 
   // -- Teste dos Motores --------------------------------------------
-  Serial.print("Seletor: ");
-  Serial.println("Girando X graus em um sentido.");
-  seletorStepRot(STEPS60, true);
-  delay(1000);
-  Serial.print("Seletor: ");
-  Serial.println("Retornando para a posição inicial.");
-  seletorStepRot(STEPS60, false);
-  delay(1000);
+  // Serial.print("Seletor: ");
+  // Serial.println("Girando X graus em um sentido.");
+  // seletorStepRot(STEPS60, true);
+  // delay(1000);
+  // Serial.print("Seletor: ");
+  // Serial.println("Retornando para a posição inicial.");
+  // seletorStepRot(STEPS60, false);
+  // delay(1000);
+  //
+  // Serial.print("Prato: ");
+  // Serial.println("Girando X graus em um sentido.");
+  // pratoStepRot(STEPS60, true);
+  // delay(1000);
+  // Serial.print("Prato: ");
+  // Serial.println("Retornando para a posição inicial.");
+  // pratoStepRot(STEPS60, false);
+  // delay(1000);
+  //
+  // Serial.println("-----------------------------------------");
+  // Serial.println("");
 
-  Serial.print("Prato: ");
-  Serial.println("Girando X graus em um sentido.");
-  pratoStepRot(STEPS60, true);
-  delay(1000);
-  Serial.print("Prato: ");
-  Serial.println("Retornando para a posição inicial.");
-  pratoStepRot(STEPS60, false);
-  delay(1000);
-
-  Serial.println("-----------------------------------------");
-  Serial.println("");
+  // -- Teste de Rx/Tx c/Rasp ----------------------------------------
+  int message = -1;
+  if (Serial.available())
+    message = Serial.read();
+  switch (message) {
+  case RECICLAVEL:
+    delay(1000);
+    Serial.println("RECICLAVEL - DONE");
+    break;
+  case ORGANICO:
+    delay(1000);
+    Serial.println("ORGANICO - DONE");
+    break;
+  case ELETRONICO:
+    delay(1000);
+    Serial.println("ELETRONICO - DONE");
+    break;
+  default:
+    break;
+  }
 }

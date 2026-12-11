@@ -18,14 +18,14 @@ proxima = time.monotonic()
 try:
     while True:
         # lê sempre, para não acumular quadros antigos no buffer
-        ok, quadro = camera.read()
+        ok, frame = camera.read()
         if not ok:
             print("Falha ao ler a câmera.")
             time.sleep(0.5)
             continue
 
         if time.monotonic() >= proxima:
-            if cv2.imwrite(TEMPORARIO, quadro):
+            if cv2.imwrite(TEMPORARIO, frame):
                 try:
                     os.replace(TEMPORARIO, DESTINO)  # troca de uma vez
                 except PermissionError:

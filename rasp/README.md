@@ -5,10 +5,13 @@
 ### Conexão Sem Fio
 
 Para se conectar remotamente ao servidor, é necessário, primeiro, saber seu
-endereço na rede local. Isso pode ser feito pelo seguinte comando:
+endereço na rede local. Para escanear a rede local, é possível usar esse
+comando:
+
 ```bash
-sudo nmap -sn 192.168.0.1/24
+arp-scan -l
 ```
+
 Entretanto, esse comando exige uma rede privada.
 
 Caso funcione, o seguinte comando pode ser usado para se conectar ao servidor:
