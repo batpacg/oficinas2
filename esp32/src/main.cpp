@@ -22,7 +22,8 @@ enum CATCODE {
 
 // -- Step Motor ---------------------------------------------------------------
 
-#define STEP_US_DELAY 2000 * 5
+#define STEP_PRATO_US_DELAY 2000 * 2
+#define STEP_SELECAO_US_DELAY 2000 * 5
 
 #define PIN_NEMA_PRATO_DIR 7
 #define PIN_NEMA_PRATO_STEP 15
@@ -40,18 +41,20 @@ enum CATCODE {
 #define STEPS30 STEPS180 / 6
 #define STEPS15 STEPS180 / 12
 
+inline int angle2steps(int ang) { return (int)(STEPS180 / 180 * ang); }
+
 void seletorStepRot(int steps, bool forward) {
-  digitalWrite(PIN_NEMA_SELETOR_EN, LOW);
+  // digitalWrite(PIN_NEMA_SELETOR_EN, LOW);
   digitalWrite(PIN_NEMA_SELETOR_DIR, forward ? HIGH : LOW);
   digitalWrite(PIN_NEMA_SELETOR_STEP, LOW);
   delayMicroseconds(5);
   for (int i = 0; i < steps; i++) {
     digitalWrite(PIN_NEMA_SELETOR_STEP, HIGH);
-    delayMicroseconds(STEP_US_DELAY);
+    delayMicroseconds(STEP_SELECAO_US_DELAY);
     digitalWrite(PIN_NEMA_SELETOR_STEP, LOW);
-    delayMicroseconds(STEP_US_DELAY);
+    delayMicroseconds(STEP_SELECAO_US_DELAY);
   }
-  digitalWrite(PIN_NEMA_SELETOR_EN, HIGH);
+  // digitalWrite(PIN_NEMA_SELETOR_EN, HIGH);
 }
 
 void pratoStepRot(int steps, bool forward) {
@@ -61,9 +64,9 @@ void pratoStepRot(int steps, bool forward) {
   delayMicroseconds(5);
   for (int i = 0; i < steps; i++) {
     digitalWrite(PIN_NEMA_PRATO_STEP, HIGH);
-    delayMicroseconds(STEP_US_DELAY);
+    delayMicroseconds(STEP_PRATO_US_DELAY);
     digitalWrite(PIN_NEMA_PRATO_STEP, LOW);
-    delayMicroseconds(STEP_US_DELAY);
+    delayMicroseconds(STEP_PRATO_US_DELAY);
   }
   // digitalWrite(PIN_NEMA_PRATO_EN, HIGH);
 }
@@ -130,8 +133,8 @@ void setup() {
   pinMode(PIN_NEMA_SELETOR_DIR, OUTPUT);
   pinMode(PIN_NEMA_SELETOR_STEP, OUTPUT);
   pinMode(PIN_NEMA_SELETOR_EN, OUTPUT);
-  // Desliga o motor por padrão.
-  digitalWrite(PIN_NEMA_SELETOR_EN, HIGH);
+  // Liga o motor por padrão.
+  digitalWrite(PIN_NEMA_SELETOR_EN, LOW);
 
   pinMode(PIN_NEMA_PRATO_DIR, OUTPUT);
   pinMode(PIN_NEMA_PRATO_STEP, OUTPUT);
@@ -177,15 +180,27 @@ void loop() {
     message = Serial.read();
   switch (message) {
   case RECICLAVEL:
+    seletorStepRot(STEPS60, true);
+    pratoStepRot(STEPS180 / 4, true);
     delay(1000);
+    pratoStepRot(STEPS180 / 4, false);
+    seletorStepRot(STEPS60, false);
     Serial.println("RECICLAVEL - DONE");
     break;
   case ORGANICO:
+    seletorStepRot(STEPS60, false);
+    pratoStepRot(STEPS180 / 3, true);
     delay(1000);
+    pratoStepRot(STEPS180 / 3, false);
+    seletorStepRot(STEPS60, true);
     Serial.println("ORGANICO - DONE");
     break;
   case ELETRONICO:
+    seletorStepRot(STEPS180, false);
+    pratoStepRot(STEPS180 / 3, true);
     delay(1000);
+    pratoStepRot(STEPS180 / 3, false);
+    seletorStepRot(STEPS180, true);
     Serial.println("ELETRONICO - DONE");
     break;
   default:
