@@ -22,26 +22,20 @@ enum CATCODE {
 
 // -- Step Motor ---------------------------------------------------------------
 
-#define STEP_PRATO_US_DELAY 2000 * 2
-#define STEP_SELECAO_US_DELAY 2000 * 5
+#define STEP_PRATO_US_DELAY 2000 * 4
+#define STEP_SELECAO_US_DELAY 2000 * 4
 
-#define PIN_NEMA_PRATO_DIR 7
-#define PIN_NEMA_PRATO_STEP 15
-#define PIN_NEMA_PRATO_EN 16
+#define PIN_NEMA_PRATO_DIR 4
+#define PIN_NEMA_PRATO_STEP 5
+#define PIN_NEMA_PRATO_EN 6
 
-#define PIN_NEMA_SELETOR_DIR 4
-#define PIN_NEMA_SELETOR_STEP 5
-#define PIN_NEMA_SELETOR_EN 6
+#define PIN_NEMA_SELETOR_DIR 7
+#define PIN_NEMA_SELETOR_STEP 15
+#define PIN_NEMA_SELETOR_EN 16
 
 // No Nema 17, 200 passos configura revolução completa.
-#define STEPS360 200
-#define STEPS180 STEPS360 / 2
-#define STEPS90 STEPS180 / 2
-#define STEPS60 STEPS180 / 3
-#define STEPS30 STEPS180 / 6
-#define STEPS15 STEPS180 / 12
-
-inline int angle2steps(int ang) { return (int)(STEPS180 / 180 * ang); }
+#define STEPANG 1.8
+#define ANGLE2STEPS(s) (int)(s / STEPANG)
 
 void seletorStepRot(int steps, bool forward) {
   // digitalWrite(PIN_NEMA_SELETOR_EN, LOW);
@@ -143,6 +137,16 @@ void setup() {
   digitalWrite(PIN_NEMA_PRATO_EN, LOW);
 }
 
+void EcoSorter_Rotate(int angle) {
+  const bool dir = angle > 0;
+  const int a = angle > 0 ? angle : -angle;
+  seletorStepRot(ANGLE2STEPS(a), dir);
+  pratoStepRot(ANGLE2STEPS(45), true);
+  delay(1000);
+  pratoStepRot(ANGLE2STEPS(45), false);
+  seletorStepRot(ANGLE2STEPS(a), !dir);
+}
+
 void loop() {
   // -- Teste da Célula de Carga -------------------------------------
   // https://github.com/bogde/HX711/blob/master/examples/HX711_basic_example/HX711_basic_example.ino
@@ -180,27 +184,15 @@ void loop() {
     message = Serial.read();
   switch (message) {
   case RECICLAVEL:
-    seletorStepRot(STEPS60, true);
-    pratoStepRot(STEPS180 / 4, true);
-    delay(1000);
-    pratoStepRot(STEPS180 / 4, false);
-    seletorStepRot(STEPS60, false);
+    EcoSorter_Rotate(90);
     Serial.println("RECICLAVEL - DONE");
     break;
   case ORGANICO:
-    seletorStepRot(STEPS60, false);
-    pratoStepRot(STEPS180 / 3, true);
-    delay(1000);
-    pratoStepRot(STEPS180 / 3, false);
-    seletorStepRot(STEPS60, true);
+    EcoSorter_Rotate(-90);
     Serial.println("ORGANICO - DONE");
     break;
   case ELETRONICO:
-    seletorStepRot(STEPS180, false);
-    pratoStepRot(STEPS180 / 3, true);
-    delay(1000);
-    pratoStepRot(STEPS180 / 3, false);
-    seletorStepRot(STEPS180, true);
+    EcoSorter_Rotate(180);
     Serial.println("ELETRONICO - DONE");
     break;
   default:
