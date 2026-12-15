@@ -1,6 +1,7 @@
 #include "HWCDC.h"
 #include <Arduino.h>
 #include <HX711.h>
+#include <unistd.h>
 
 // = Rasp ======================================================================
 
@@ -22,7 +23,7 @@ enum CATCODE {
 
 // -- Step Motor ---------------------------------------------------------------
 
-#define STEP_PRATO_US_DELAY 2000 * 4
+#define STEP_PRATO_US_DELAY 2000 * 5
 #define STEP_SELECAO_US_DELAY 2000 * 4
 
 #define PIN_NEMA_PRATO_DIR 4
@@ -141,9 +142,9 @@ void EcoSorter_Rotate(int angle) {
   const bool dir = angle > 0;
   const int a = angle > 0 ? angle : -angle;
   seletorStepRot(ANGLE2STEPS(a), dir);
-  pratoStepRot(ANGLE2STEPS(45), true);
+  pratoStepRot(ANGLE2STEPS(60), true);
   delay(1000);
-  pratoStepRot(ANGLE2STEPS(45), false);
+  pratoStepRot(ANGLE2STEPS(60), false);
   seletorStepRot(ANGLE2STEPS(a), !dir);
 }
 
@@ -184,15 +185,18 @@ void loop() {
     message = Serial.read();
   switch (message) {
   case RECICLAVEL:
-    EcoSorter_Rotate(90);
+    EcoSorter_Rotate(72);
+    delay(3000);
     Serial.println("RECICLAVEL - DONE");
     break;
   case ORGANICO:
-    EcoSorter_Rotate(-90);
+    EcoSorter_Rotate(-72);
+    delay(3000);
     Serial.println("ORGANICO - DONE");
     break;
   case ELETRONICO:
     EcoSorter_Rotate(180);
+    delay(3000);
     Serial.println("ELETRONICO - DONE");
     break;
   default:
