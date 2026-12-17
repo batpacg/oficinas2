@@ -33,14 +33,18 @@ MAX_PROMPTS = 8
 INTERVALO = 0.1
 
 ITENS = [
+    # Para a paçoca.
     ("a photo of a candy wrapper", "papel de bala", "reciclável"),
+    # Comum nos lixos da UTF.
     ("a photo of crumpled paper", "papel amassado", "reciclável"),
     ("a photo of a plastic bottle", "garrafa plástica", "reciclável"),
     ("a photo of a glass bottle", "garrafa de vidro", "reciclável"),
     ("a photo of a plastic bag", "sacola plástica", "reciclável"),
+    # Indica só resto, mas funciona bem com maça ou banana inteira ainda.
     ("a photo of a banana peel", "casca de banana", "orgânico"),
     ("a photo of an apple core", "resto de maçã", "orgânico"),
     ("a photo of food leftovers", "resto de comida", "orgânico"),
+    # Eletrônicos.
     ("a photo of a printed circuit board", "placa de circuito", "eletrônico"),
     ("a photo of a cell phone", "celular", "eletrônico"),
     ("a photo of a cable", "cabo", "eletrônico"),
@@ -49,6 +53,7 @@ ITENS = [
         "componente eletrônico",
         "eletrônico",
     ),
+    # Caso base.
     ("a photo of an empty table", "nada", "incerto"),
 ]
 
@@ -187,6 +192,8 @@ def camera_worker():
     camera = cv2.VideoCapture(0)
     camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+    # https://stackoverflow.com/questions/30032063/opencv-videocapture-lag-due-to-the-capture-buffer
+    camera.set(cv2.CV_CAP_PROP_BUFFERSIZE, 1)
 
     try:
         while not estado.encerrar:
