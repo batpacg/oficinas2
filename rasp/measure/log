@@ -1,0 +1,52 @@
+
+## Matriz de confusão por categoria
+
+real \ previsto | orgânico | reciclável | eletrônico | incerto | total
+----------------------------------------------------------------------
+orgânico        |       40 |          0 |          0 |       0 |    40
+reciclável      |        0 |         23 |          6 |      31 |    60
+eletrônico      |        0 |          0 |         47 |      13 |    60
+incerto         |        0 |          0 |          0 |      20 |    20
+
+classe       | precisão | recall |   F1  | suporte | previstos
+-------------+----------+--------+-------+---------+----------
+orgânico     |    100%  |   100% |  100% |      40 |        40
+reciclável   |    100%  |    38% |   55% |      60 |        23
+eletrônico   |     89%  |    78% |   83% |      60 |        53
+macro precisão: 96.2%   macro recall: 72.2%   macro F1: 79.5%   
+
+## Resumo para a lixeira
+
+acurácia geral (por foto):  130/180 = 72.2%
+itens reais: 160 fotos
+  compartimento certo:       110 = 68.8%
+  rejeição (incerto):         44 = 27.5%
+  COMPARTIMENTO ERRADO:        6 = 3.8%
+  acerto quando aciona:     94.8%  (descartando as rejeições)
+prato vazio: 20 fotos
+  DISPARO FALSO:               0 = 0.0%
+
+## Item (CLIP) x categoria (mapeamento estático)
+
+acurácia por item (CLIP):      110/180 = 61.1%
+acurácia por categoria:        130/180 = 72.2%
+erros do CLIP absorvidos:      20 de 70 = 28.6%
+  placa de circuito -> componente eletrônico: 12
+  cabo -> componente eletrônico: 8
+
+## Por objeto
+
+objeto                 | categoria  | acerto | previsões
+-----------------------+------------+--------+----------
+banana                 | orgânico   | 20/20  | casca de banana 20
+cabos                  | eletrônico | 14/20  | componente eletrônico 8, cabo 6, incerto 6
+componentes            | eletrônico | 16/20  | componente eletrônico 16, prato vazio 3, incerto 1
+fita_adesiva           | reciclável |  8/20  | fita adesiva 8, componente eletrônico 6, incerto 6
+maca                   | orgânico   | 20/20  | resto de maçã 20
+papel_amassado         | reciclável | 15/20  | papel amassado 15, incerto 4, prato vazio 1
+pcb                    | eletrônico | 17/20  | componente eletrônico 12, placa de circuito 5, incerto 3
+prato_vazio            | incerto    | 20/20  | prato vazio 20
+sacola_plastica_branca | reciclável |  0/20  | prato vazio 14, incerto 6
+
+Obs.: só os itens testados têm linha. A precisão considera apenas eles;
+prompts não testados podem reduzi-la na prática.
