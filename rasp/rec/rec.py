@@ -40,6 +40,7 @@ ITENS = [
     ("a photo of a plastic bottle", "garrafa plástica", "reciclável"),
     ("a photo of a glass bottle", "garrafa de vidro", "reciclável"),
     ("a photo of a plastic bag", "sacola plástica", "reciclável"),
+    ("a photo of adhesive tape", "fita adesiva", "reciclável"),
     # Indica só resto, mas funciona bem com maça ou banana inteira ainda.
     ("a photo of a banana peel", "casca de banana", "orgânico"),
     ("a photo of an apple core", "resto de maçã", "orgânico"),
@@ -54,7 +55,8 @@ ITENS = [
         "eletrônico",
     ),
     # Caso base.
-    ("a photo of an empty table", "nada", "incerto"),
+    ("a photo of an empty table", "mesa vazia", "incerto"),
+    ("a photo of an empty plate ", "prato vazio", "incerto"),
 ]
 
 sessao = requests.Session()
