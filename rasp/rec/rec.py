@@ -195,7 +195,7 @@ def camera_worker():
     camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
     # https://stackoverflow.com/questions/30032063/opencv-videocapture-lag-due-to-the-capture-buffer
-    camera.set(cv2.CV_CAP_PROP_BUFFERSIZE, 1)
+    camera.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
     try:
         while not estado.encerrar:
