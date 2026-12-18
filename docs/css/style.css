@@ -24,6 +24,13 @@ object {
 }
 
 /* }}} RESET */
+/* {{{ USE FULL HEIGHT */
+html,
+body {
+  min-height: 100vh;
+}
+
+/* }}} USE FULL HEIGHT */
 /* {{{ BASIC */
 body {
   background-color: var(--bg);
@@ -34,13 +41,6 @@ body {
 }
 
 /* }}} BASIC */
-/* {{{ USE FULL HEIGHT */
-html,
-body {
-  min-height: 100vh;
-}
-
-/* }}} USE FULL HEIGHT */
 /* {{{ BASIC FLEX LAYOUT */
 body {
   display: flex;
